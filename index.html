@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Memory Challenge</title>
+    <meta name="description" content="Test your memory by remembering increasingly longer numbers.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1 id="main-title">Number Memory</h1>
+            <div class="stats">
+                <span>Level: <strong id="level-display">1</strong></span>
+                <span>Score: <strong id="score-display">0</strong></span>
+            </div>
+        </header>
+
+        <main id="game-area">
+            <!-- Start Screen -->
+            <div id="screen-start" class="screen active">
+                <h2>Ready to test your memory?</h2>
+                <p>A number will appear on screen for 3 seconds. Remember it, and type it in.</p>
+                <button id="btn-start" class="btn primary">Start Game</button>
+            </div>
+
+            <!-- Number Display Screen -->
+            <div id="screen-display" class="screen">
+                <h2 class="fade-text">Remember this number:</h2>
+                <div id="number-display" class="number"></div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar"></div>
+                </div>
+            </div>
+
+            <!-- Input Screen -->
+            <div id="screen-input" class="screen">
+                <h2>What was the number?</h2>
+                <form id="input-form">
+                    <input type="number" id="user-input" autocomplete="off" required autofocus placeholder="Enter the number">
+                    <button type="submit" class="btn primary">Submit</button>
+                </form>
+            </div>
+
+            <!-- Result Screen (Between levels) -->
+            <div id="screen-result" class="screen">
+                <h2 id="result-title">Correct!</h2>
+                <p id="result-message"></p>
+                <button id="btn-next" class="btn primary">Next Level</button>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="screen-game-over" class="screen">
+                <p>Your answer was <strong id="user-wrong-number" class="wrong-text"></strong>.</p>
+                <p>The correct answer was <strong id="correct-number" class="correct-text"></strong>.</p>
+                <div class="high-score-section">
+                    <p id="high-score-text">Highest Score: <strong id="highest-score"></strong></p>
+                    <div id="new-high-score-badge" class="new-score-badge" style="display: none;">🎉 New High Score! 🎉</div>
+                </div>
+                <button id="btn-restart" class="btn primary">Play Again</button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
